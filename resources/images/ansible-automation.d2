@@ -1,0 +1,20 @@
+state0: {
+  label: "Generation of values.yaml for Each Environment"
+}
+state1: {
+  label: "Helm Chart Updates via Ansible"
+}
+state2: {
+  label: "Creation of Argo CD Applications Using Ansible"
+}
+
+state0 -> state1 -> state2
+
+title: Automated Deployment and Configuration Management with Ansible and Argo CD {
+  shape: text
+  near: bottom-center
+  style: {
+    font-size: 28
+    italic: true
+  }
+}

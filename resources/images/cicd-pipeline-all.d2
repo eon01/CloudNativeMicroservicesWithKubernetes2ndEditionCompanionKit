@@ -1,0 +1,95 @@
+classes: {
+  dev: {
+    label: "Dev environment"
+    shape: rectangle
+    style: {
+      shadow: true
+      fill: yellow
+    }
+  }
+  ansible: {
+    label: "Ansible"
+    shape: rectangle
+    style: {
+      shadow: true
+      fill: "#4f4fff"
+    }
+  }
+  git: {
+    label: "GitHub"
+    shape: rectangle
+    style: {
+      shadow: true
+      fill: "#84f4cd"
+    }
+  }
+  actions: {
+    label: "GitHub Actions"
+    shape: rectangle
+    style: {
+      shadow: true
+      fill: red
+    }
+  }
+  argo: {
+    label: "Argo CD"
+    shape: rectangle
+    style: {
+      fill: "#f4a261"
+      border-radius: 10
+    }
+  }
+  helm: {
+    label: "Helm"
+    shape: rectangle
+    style: {
+      fill: "#f4a261"
+      border-radius: 10
+    }
+  }
+  docker: {
+    label: "Docker Hub"
+    shape: rectangle
+    style: {
+      fill: "#f4a261"
+      border-radius: 10
+    }
+  }
+  kube: {
+    label: "Kubernetes cluster"
+    shape: rectangle
+    style: {
+      shadow: true
+      fill: yellow
+    }
+  }
+}
+
+dev -> ansible: (1) Trigger Ansible Playbook
+ansible -> git: (2) Push generated/updated files
+git -> actions: (3) Actions triggered (unit tests..etc)
+actions -> docker: (4) Docker image pushed
+actions -> helm: (5) Helm release created
+helm -> git: (6) Helm release pushed (GH Pages)
+git -> argo: (7) New release detected
+docker -> argo: (8) Latest image pulled
+argo -> kube: (9) Latest changes deployed
+
+dev.class: dev
+ansible.class: ansible
+git.class: git
+actions.class: actions
+argo.class: argo
+helm.class: helm
+docker.class: docker
+kube.class: kube
+
+title: CI/CD with Ansible, GitOps, GitHub, Argo CD and Helm {
+  shape: text
+  near: bottom-center
+  style: {
+    font-size: 45
+    italic: true
+  }
+}
+
